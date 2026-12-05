@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ডিজিটাল তসবি</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--text:#1d2a24;--muted:#6b7a72;--accent:#0f7a55;--accent2:#d99a1e;--ring:#e3ddd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a16;--card:#18251f;--text:#eef3ef;--muted:#93a69b;--accent:#2fbf8a;--accent2:#f0b841;--ring:#2a3a32}}
+:root[data-theme="dark"]{--bg:#101a16;--card:#18251f;--text:#eef3ef;--muted:#93a69b;--accent:#2fbf8a;--accent2:#f0b841;--ring:#2a3a32}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:14px}
+h1{font-size:20px;text-align:center;margin:6px 0 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.tab{flex:0 0 auto;border:1px solid var(--ring);background:var(--card);color:var(--text);padding:8px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab small{opacity:.8;margin-left:4px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-top:10px;text-align:center;border:1px solid var(--ring)}
+.ar{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:34px;line-height:1.6}
+.bn{color:var(--muted);font-size:14px}
+.ringbox{position:relative;width:250px;height:250px;margin:14px auto}
+svg{width:100%;height:100%;transform:rotate(-90deg)}
+.bg{stroke:var(--ring)}.fg{stroke:var(--accent);transition:stroke-dashoffset .15s}
+.btn{position:absolute;inset:22px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .07s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn:active{transform:scale(.95)}
+.num{font-size:64px;font-weight:700;line-height:1}
+.of{font-size:13px;opacity:.85;margin-top:4px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.sm{border:1px solid var(--ring);background:var(--bg);color:var(--text);padding:8px 14px;border-radius:12px;font-size:13px;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.stat{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--accent2)}
+.stat span{font-size:12px;color:var(--muted)}
+.done{display:none;margin-top:8px;color:var(--accent2);font-weight:700}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.micbox{display:none;width:100%;margin-top:8px;text-align:center}.micbox.on{display:block}.lvl{height:10px;border-radius:6px;background:var(--ring);overflow:hidden;margin:6px 0}.lvl i{display:block;height:100%;width:0;background:var(--accent2);transition:width .05s}.micbox label{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;justify-content:center}#mic.live{background:var(--accent);color:#fff;border-color:var(--accent)}.set{text-align:left;font-size:13px;color:var(--muted)}.set summary{cursor:pointer;text-align:center;color:var(--text);font-size:14px}.set select,.set input[type=range],.set input[type=file]{width:100%;margin:6px 0}.set select{padding:8px;border-radius:10px;border:1px solid var(--ring);background:var(--bg);color:var(--text)}html:root:root{--bg:#071410;--card:rgba(16,38,31,.72);--text:#f3ead2;--muted:#a9bdb2;--accent:#1fae7e;--accent2:#e8c46a;--ring:rgba(232,196,106,.22);color-scheme:dark}
+html,body{background:#071410;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(900px 520px at 50% -8%,#17503f 0%,transparent 62%),radial-gradient(700px 480px at 100% 100%,rgba(120,90,20,.28) 0%,transparent 60%),#071410}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background:repeating-conic-gradient(from 0deg at 50% 50%,#e8c46a 0 5deg,transparent 5deg 30deg);background-size:90px 90px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
+.wrap{position:relative;z-index:1}
+.hd{text-align:center;margin:6px 0 14px}.hd .bis{font-family:Amiri,serif;font-size:26px;color:var(--accent2);opacity:.95;line-height:1.4}
+.hd h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.3px;background:linear-gradient(90deg,#f6e3a3,#e8c46a,#b98b2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd .orn{height:1px;width:58%;margin:10px auto 0;background:linear-gradient(90deg,transparent,#e8c46a,transparent)}
+.tab{background:rgba(255,255,255,.05);border:1px solid rgba(232,196,106,.22);color:#efe5c8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:inherit}
+.tab.on{background:linear-gradient(135deg,#f6e3a3,#d9a93b);color:#2a1f05;border-color:transparent;font-weight:600;box-shadow:0 4px 16px rgba(232,196,106,.35)}
+.card{background:linear-gradient(160deg,rgba(24,56,46,.78),rgba(10,26,21,.82));border:1px solid rgba(232,196,106,.28);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:38px;color:#f6e3a3;text-shadow:0 0 18px rgba(232,196,106,.35)}
+.bn{color:#b8cbc0}
+.bg{stroke:rgba(232,196,106,.14)}
+.fg{stroke:#e8c46a;filter:drop-shadow(0 0 6px rgba(232,196,106,.7));animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 11px rgba(246,227,163,.95))}}
+.ringbox::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(31,174,126,.22),transparent 68%);pointer-events:none}
+.btn{background:radial-gradient(circle at 32% 24%,#3fe0aa 0%,#14956a 38%,#0a5a40 72%,#063a2a 100%);border:3px solid rgba(232,196,106,.75);box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 0 7px rgba(232,196,106,.07),inset 0 3px 8px rgba(255,255,255,.35),inset 0 -14px 24px rgba(0,0,0,.4)}
+.btn:active{transform:scale(.95);box-shadow:0 8px 18px rgba(0,0,0,.55),0 0 0 7px rgba(232,196,106,.14),inset 0 3px 8px rgba(255,255,255,.25),inset 0 -8px 18px rgba(0,0,0,.45)}
+.num{font-weight:700;font-size:66px;color:#fff8e0;text-shadow:0 3px 10px rgba(0,0,0,.45)}
+.of{color:#f6e3a3;opacity:.9}
+.sm{background:rgba(255,255,255,.06);border:1px solid rgba(232,196,106,.28);color:#f3e9cf;font-family:inherit;transition:background .15s}
+.sm:active{background:rgba(232,196,106,.2)}
+#mic.live{background:linear-gradient(135deg,#f6e3a3,#d9a93b);color:#2a1f05;border-color:transparent;font-weight:600}
+.stat{background:linear-gradient(160deg,rgba(24,56,46,.7),rgba(10,26,21,.8));border:1px solid rgba(232,196,106,.25);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.stat b{color:#f6e3a3;font-size:22px}.stat span{color:#a9bdb2}
+.done{color:#f6e3a3;text-shadow:0 0 14px rgba(232,196,106,.5)}
+.hint{color:#8ea99b}
+.set select{background:#0b1d17;color:#f3ead2;border-color:rgba(232,196,106,.3)}
+.lvl{background:rgba(232,196,106,.15)}.lvl i{background:linear-gradient(90deg,#1fae7e,#e8c46a)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd"><div class="bis">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><h1>📿 ডিজিটাল তসবি</h1><div class="orn"></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="card">
+  <div class="ar" id="ar"></div>
+  <div class="bn" id="bn"></div>
+  <div class="ringbox">
+    <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45" fill="none" stroke-width="5"/><circle class="fg" id="fg" cx="50" cy="50" r="45" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="282.74"/></svg>
+    <button class="btn" id="tap" aria-label="গণনা করুন"><span class="num" id="num">0</span><span class="of" id="of">/ ১০০০</span></button>
+  </div>
+  <div class="done" id="done">🎉 মাশাআল্লাহ! ১০০০ পূর্ণ হয়েছে</div>
+  <div class="row">
+    <button class="sm" id="undo">↩️ ১ কমান</button>
+    <button class="sm" id="reset">🔄 রিসেট</button>
+    <button class="sm" id="snd">🔊 সাউন্ড: চালু</button>
+    <button class="sm" id="vib">📳 ভাইব্রেশন: চালু</button>
+    <button class="sm" id="spk">🗣️ তিলাওয়াত: চালু</button>
+    <button class="sm" id="mic">🎙️ ভয়েস মোড: বন্ধ</button>
+    <div class="micbox" id="micbox"><div class="lvl"><i id="lvl"></i></div><label>সংবেদনশীলতা <input type="range" id="sens" min="1" max="10" value="5"></label><div class="bn" id="micmsg"></div></div>
+  </div>
+</div>
+<details class="card set"><summary>🎧 ভয়েস সেটিং (সুন্দর তিলাওয়াতের জন্য)</summary>
+<div style="margin-top:10px">আরবি ভয়েস বেছে নিন (যেটা সবচেয়ে সুন্দর শোনায়)</div><select id="voiceSel"></select>
+<div>পড়ার গতি (বামে ধীর)</div><input type="range" id="rate" min="50" max="110">
+<div class="row"><button class="sm" id="vtest">▶️ শুনে দেখুন</button></div>
+<hr style="border:0;border-top:1px solid var(--ring);margin:12px 0">
+<div>নিজের অথবা ক্বারীর রেকর্ড করা অডিও (প্রতিটি যিকিরের জন্য আলাদা, প্রথমে যিকিরের ট্যাব বেছে নিন)</div>
+<input type="file" id="aud" accept="audio/*">
+<div class="row"><button class="sm" id="audDel">🗑️ অডিও মুছুন</button></div><div id="audMsg" style="text-align:center"></div>
+</details>
+<div class="stats">
+  <div class="stat"><b id="sToday">0</b><span>আজকের মোট</span></div>
+  <div class="stat"><b id="sAll">0</b><span>সব যিকির মোট</span></div>
+  <div class="stat"><b id="sRounds">0</b><span>১০০০ পূর্ণ (বার)</span></div>
+</div>
+<div class="hint">স্ক্রিনের বড় বাটনে ট্যাপ করুন, অথবা কীবোর্ডের Space / Enter চাপুন। প্রতিটি গণনায় সাউন্ড হবে, ৩৩ ও ১০০ এ আলাদা সাউন্ড।</div>
+</div>
+<script>
+const ZIKR=[
+ {id:'bismillah',ar:'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',bn:'বিসমিল্লাহির রাহমানির রাহিম',short:'বিসমিল্লাহ'},
+ {id:'alhamdulillah',ar:'ٱلْحَمْدُ لِلَّٰهِ',bn:'আলহামদুলিল্লাহ',short:'আলহামদুলিল্লাহ'},
+ {id:'subhanallah',ar:'سُبْحَانَ ٱللَّٰهِ',bn:'সুবহানাল্লাহ',short:'সুবহানাল্লাহ'},
+ {id:'allahuakbar',ar:'ٱللَّٰهُ أَكْبَرُ',bn:'আল্লাহু আকবার',short:'আল্লাহু আকবার'},
+ {id:'durood',ar:'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',bn:'দরুদ শরীফ',short:'দরুদ'},
+ {id:'astagfirullah',ar:'أَسْتَغْفِرُ ٱللَّٰهَ',bn:'আস্তাগফিরুল্লাহ',short:'আস্তাগফিরুল্লাহ'},
+ {id:'lailaha',ar:'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ',bn:'লা ইলাহা ইল্লাল্লাহ',short:'লা ইলাহা ইল্লাল্লাহ'}
+];
+const TARGET=1000, CIRC=282.74;
+const bnd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+let S={cur:'alhamdulillah',counts:{},rounds:{},daily:{},sound:true,vib:true,speak:true};
+try{const r=localStorage.getItem('tasbih_v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('tasbih_v1',JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+const $=id=>document.getElementById(id);
+let ac=null;
+function beep(freq,dur,vol,type){
+  if(!S.sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+dur);
+    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);
+  }catch(e){}
+}
+function vibrate(p){if(S.vib&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+function chime(){[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>beep(f,.5,.25),i*160))}
+function render(){
+  const z=ZIKR.find(x=>x.id===S.cur),c=S.counts[z.id]||0;
+  $('ar').textContent=z.ar;$('bn').textContent=z.bn;
+  $('num').textContent=bnd(c);$('of').textContent='/ '+bnd(TARGET);
+  $('fg').style.strokeDashoffset=CIRC*(1-Math.min(c,TARGET)/TARGET);
+  $('done').style.display=c>=TARGET?'block':'none';
+  $('tabs').innerHTML='';
+  ZIKR.forEach(x=>{
+    const b=document.createElement('button');
+    b.className='tab'+(x.id===S.cur?' on':'');
+    b.innerHTML=x.short+'<small>'+bnd(S.counts[x.id]||0)+'</small>';
+    b.onclick=()=>{S.cur=x.id;save();render();speak(x.ar)};
+    $('tabs').appendChild(b);
+  });
+  $('sToday').textContent=bnd(S.daily[today()]||0);
+  $('sAll').textContent=bnd(Object.values(S.counts).reduce((a,b)=>a+b,0));
+  $('sRounds').textContent=bnd(Object.values(S.rounds).reduce((a,b)=>a+b,0));
+  refreshAud();$('spk').textContent='🗣️ তিলাওয়াত: '+(S.speak?'চালু':'বন্ধ');
+  $('snd').textContent='🔊 সাউন্ড: '+(S.sound?'চালু':'বন্ধ');
+  $('vib').textContent='📳 ভাইব্রেশন: '+(S.vib?'চালু':'বন্ধ');
+}
+const SS=window.speechSynthesis;
+function arVoices(){return (SS?SS.getVoices():[]).filter(v=>/^ar/i.test(v.lang))}
+function pickVoice(){
+  const vs=arVoices();
+  if(S.voiceName){const m=vs.find(v=>v.name===S.voiceName);if(m)return m}
+  const score=v=>(/natural|neural|enhanced|premium|online|google/i.test(v.name)?10:0)+(/majed|tarik|naayf|hamed|maged|hoda|laila|zariyah|shakir/i.test(v.name)?3:0)+(v.localService?0:2);
+  return vs.slice().sort((a,b)=>score(b)-score(a))[0]||null;
+}
+let curAudio=null,cache={};
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('tasbih_audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function audPut(k,b){try{const d=await idb();d.transaction('a','readwrite').objectStore('a').put(b,k)}catch(e){}}
+async function audDel(k){try{const d=await idb();d.transaction('a','readwrite').objectStore('a').delete(k)}catch(e){}}
+async function audLoad(){
+  try{
+    const d=await idb();const st=d.transaction('a').objectStore('a');
+    await Promise.all(ZIKR.map(z=>new Promise(r=>{const q=st.get(z.id);q.onsuccess=()=>{if(q.result)cache[z.id]=URL.createObjectURL(q.result);r()};q.onerror=()=>r()})));
+  }catch(e){}
+  refreshAud();
+}
+function refreshAud(){$('audMsg').textContent=cache[S.cur]?'✅ এই যিকিরের জন্য নিজের অডিও যোগ আছে':'কোনো অডিও নেই (ফোনের ভয়েস ব্যবহার হবে)'}
+function playCustom(id){
+  const u=cache[id];if(!u)return false;
+  try{if(curAudio)curAudio.pause();if(SS)SS.cancel();curAudio=new Audio(u);curAudio.play().catch(()=>{});return true}catch(e){return false}
+}
+function speak(text){
+  if(!S.speak||micOn)return;
+  if(playCustom(S.cur))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ar-SA';u.rate=S.rate||0.8;u.pitch=0.95;
+    const v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang}
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function tap(){
+  const id=S.cur;let c=(S.counts[id]||0)+1;
+  S.counts[id]=c;S.daily[today()]=(S.daily[today()]||0)+1;
+  if(c===TARGET){S.rounds[id]=(S.rounds[id]||0)+1;chime();vibrate([200,100,200,100,400])}
+  else if(c%100===0){beep(880,.35,.25);setTimeout(()=>beep(1175,.4,.25),150);vibrate([300,100,300,100,300])}
+  else if(c%50===0){beep(800,.3,.22);vibrate([200,80,200])}
+  else if(c%33===0){beep(740,.25,.22);vibrate([80,40,80])}
+  else{if(S.speak&&!micOn){speak(ZIKR.find(x=>x.id===id).ar)}else beep(520,.07,.18,'triangle');vibrate(15)}
+  save();render();
+}
+$('tap').addEventListener('click',tap);
+document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();tap()}});
+$('undo').onclick=()=>{const id=S.cur;if((S.counts[id]||0)>0){S.counts[id]--;S.daily[today()]=Math.max(0,(S.daily[today()]||0)-1);save();render()}};
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.sure){S.counts[S.cur]=0;delete b.dataset.sure;b.textContent='🔄 রিসেট';save();render()}else{b.dataset.sure=1;b.textContent='⚠️ নিশ্চিত? আবার চাপুন';setTimeout(()=>{delete b.dataset.sure;b.textContent='🔄 রিসেট'},3000)}};
+$('snd').onclick=()=>{S.sound=!S.sound;save();render();beep(600,.1,.2)};
+$('vib').onclick=()=>{S.vib=!S.vib;save();render();vibrate(40)};
+/* ভয়েস মোড: প্রতিটি উচ্চারণের শব্দ ধরে গণনা (ভাষা নির্ভর নয়) */
+let micOn=false,micStream=null,micTimer=null,wl=null,ignoreUntil=0;
+function stopMic(){
+  micOn=false;clearInterval(micTimer);
+  if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}
+  if(wl){try{wl.release()}catch(e){}wl=null}
+  $('mic').textContent='🎙️ ভয়েস মোড: বন্ধ';$('mic').classList.remove('live');$('micbox').classList.remove('on');
+}
+async function startMic(){
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
+  }catch(e){
+    $('micbox').classList.add('on');$('micmsg').textContent='মাইক্রোফোন চালু করা যায়নি। ব্রাউজারে মাইক্রোফোনের অনুমতি দিন, না হলে ফাইলটি সরাসরি ব্রাউজারে খুলুন।';return;
+  }
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==='suspended')ac.resume();
+  const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(micStream).connect(an);
+  const buf=new Uint8Array(an.fftSize);
+  let speaking=false,lastVoice=0,lastEnd=0,noise=0.01;
+  micOn=true;
+  $('mic').textContent='🎙️ ভয়েস মোড: চালু';$('mic').classList.add('live');$('micbox').classList.add('on');
+  $('micmsg').textContent='যিকির পড়ুন, প্রতিটি উচ্চারণে গণনা হবে। দুই যিকিরের মাঝে সামান্য বিরতি দিন।';
+  try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+  micTimer=setInterval(()=>{
+    an.getByteTimeDomainData(buf);
+    let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}
+    const rms=Math.sqrt(s/buf.length),now=performance.now();
+    const base=0.12-(+$('sens').value)*0.01;
+    const thr=Math.max(base,noise*2.5);
+    if(!speaking&&rms<=thr)noise=noise*0.98+rms*0.02;
+    $('lvl').style.width=Math.min(100,rms/(thr*2)*100)+'%';
+    if(rms>thr){
+      if(!speaking){
+        speaking=true;
+        if(now>ignoreUntil&&now-lastEnd>250){
+          tap();
+          const c=S.counts[S.cur]||0;
+          ignoreUntil=performance.now()+((c%33===0||c%50===0||c>=TARGET)?900:350);
+        }
+      }
+      lastVoice=now;
+    }else if(speaking&&now-lastVoice>300){speaking=false;lastEnd=now}
+  },30);
+}
+function fillVoices(){
+  const vs=arVoices(),sel=$('voiceSel'),cur=pickVoice();
+  sel.innerHTML='';
+  if(!vs.length){sel.innerHTML='<option>কোনো আরবি ভয়েস পাওয়া যায়নি</option>';return}
+  vs.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';if(cur&&v.name===cur.name)o.selected=true;sel.appendChild(o)});
+}
+if(SS)SS.onvoiceschanged=fillVoices;
+fillVoices();
+$('voiceSel').onchange=e=>{S.voiceName=e.target.value;save();const t=S.speak;S.speak=true;speak(ZIKR.find(x=>x.id===S.cur).ar);S.speak=t};
+$('rate').value=Math.round((S.rate||0.8)*100);
+$('rate').oninput=e=>{S.rate=e.target.value/100;save()};
+$('vtest').onclick=()=>{const t=S.speak;S.speak=true;speak(ZIKR.find(x=>x.id===S.cur).ar);S.speak=t};
+$('aud').onchange=async e=>{const f=e.target.files[0];if(!f)return;await audPut(S.cur,f);if(cache[S.cur])URL.revokeObjectURL(cache[S.cur]);cache[S.cur]=URL.createObjectURL(f);e.target.value='';refreshAud();playCustom(S.cur)};
+$('audDel').onclick=async()=>{await audDel(S.cur);delete cache[S.cur];refreshAud()};
+audLoad();
+$('spk').onclick=()=>{S.speak=!S.speak;save();render();if(S.speak)speak(ZIKR.find(x=>x.id===S.cur).ar)};
+$('mic').onclick=()=>{micOn?stopMic():startMic()};
+render();
+</script>
+</body>
+</html>

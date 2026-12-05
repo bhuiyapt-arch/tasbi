@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ডিজিটাল তসবি</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071410">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f4f1ea;--card:#fff;--text:#1d2a24;--muted:#6b7a72;--accent:#0f7a55;--accent2:#d99a1e;--ring:#e3ddd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a16;--card:#18251f;--text:#eef3ef;--muted:#93a69b;--accent:#2fbf8a;--accent2:#f0b841;--ring:#2a3a32}}
@@ -271,6 +277,7 @@ $('audDel').onclick=async()=>{await audDel(S.cur);delete cache[S.cur];refreshAud
 audLoad();
 $('spk').onclick=()=>{S.speak=!S.speak;save();render();if(S.speak)speak(ZIKR.find(x=>x.id===S.cur).ar)};
 $('mic').onclick=()=>{micOn?stopMic():startMic()};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();
 </script>
 </body>
